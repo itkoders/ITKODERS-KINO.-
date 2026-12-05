@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#101426"><title>ITKODERS KINO</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#0d1222;color:#f6f7fb;font-family:Inter,system-ui,Arial,sans-serif}
+    header{padding:22px 18px 14px;background:linear-gradient(135deg,#202d5c,#11172c)}.brand{font-size:12px;letter-spacing:3px;color:#9fb4ff;font-weight:800}
+    h1{margin:8px 0 4px;font-size:27px}.sub{color:#aab3cc;font-size:13px}.wrap{padding:16px;max-width:900px;margin:auto}
+    .search{display:flex;gap:8px;margin-bottom:14px}input{min-width:0;flex:1;padding:14px;border-radius:14px;border:1px solid #303a58;background:#171e33;color:white;font-size:15px;outline:none}
+    button{border:0;border-radius:13px;padding:12px 15px;background:#6c83ff;color:white;font-weight:700}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 16px}.tabs button{white-space:nowrap;background:#202943;color:#cbd3ed}.tabs button.active{background:#6c83ff;color:white}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.movie{overflow:hidden;border-radius:16px;background:#171e33;border:1px solid #27314c}
+    .poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#252d43;display:block}.info{padding:10px}.title{font-size:14px;font-weight:800;line-height:1.3}.meta{font-size:12px;color:#aab3cc;margin-top:6px}.desc{font-size:12px;color:#c4cbe0;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .status{text-align:center;color:#aab3cc;padding:28px 8px;font-size:14px}.footer{text-align:center;color:#687493;font-size:11px;padding:24px}
+    @media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header><div class="brand">ITKODERS PRESENTS</div><h1>🎬 ITKODERS KINO</h1><div class="sub">Sevimli filmlaringiz — bitta joyda</div></header>
+<main class="wrap">
+  <div class="search"><input id="q" placeholder="Film nomini qidiring..." autocomplete="off"><button id="search">Qidirish</button></div>
+  <nav class="tabs"><button class="active" data-category="popular">Mashhur</button><button data-category="top_rated">Eng yuqori baholangan</button><button data-category="now_playing">Hozir namoyishda</button></nav>
+  <section id="movies" class="grid"><div class="status">Katalog yuklanmoqda...</div></section>
+  <div class="footer">ITKODERS KINO · Film ma’lumotlari TMDB orqali</div>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const list=document.getElementById('movies'), input=document.getElementById('q');let category='popular';
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function load(q=''){
+ list.innerHTML='<div class="status">Yuklanmoqda...</div>';
+ try{
+  const url='/api/movies?'+(q?'q='+encodeURIComponent(q):'category='+category);
+  const r=await fetch(url),d=await r.json();if(!r.ok)throw new Error(d.error||'Xatolik');
+  if(!d.results.length){list.innerHTML='<div class="status">Film topilmadi.</div>';return;}
+  list.innerHTML=d.results.map(m=>'<article class="movie">'+(m.poster?'<img class="poster" loading="lazy" src="'+esc(m.poster)+'" alt="">':'<div class="poster"></div>')+'<div class="info"><div class="title">'+esc(m.title)+'</div><div class="meta">'+esc(m.year||'—')+' · ⭐ '+Number(m.rating).toFixed(1)+'</div><div class="desc">'+esc(m.overview)+'</div></div></article>').join('');
+ }catch(e){list.innerHTML='<div class="status">'+esc(e.message)+'<br><br>Server sozlamalarini tekshiring.</div>';}
+}
+document.getElementById('search').onclick=()=>load(input.value.trim());
+input.addEventListener('keydown',e=>{if(e.key==='Enter')load(input.value.trim())});
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-category]').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.category;input.value='';load();});
+load();
+</script>
+</body></html>
