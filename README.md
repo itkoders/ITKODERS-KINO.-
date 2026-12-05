@@ -2,16 +2,22 @@
 
 Telegram bot + Telegram Web App uchun boshlang‘ich loyiha.
 
+## Katalog qanday ishlaydi
+
+- Film ma’lumotlari `server.js` ichidagi `MOVIES` ro‘yxatida saqlanadi.
+- TMDB yoki boshqa tashqi film API kaliti kerak emas.
+- Yangi film qo‘shish uchun `MOVIES` massiviga yangi obyekt qo‘shing.
+- Hozirgi filmlar namuna yozuvlaridir; posterlar o‘rnida sarlavhali dizayn ko‘rsatiladi.
+
 ## Render sozlamalari
 
 - Build command: `npm install`
 - Start command: `npm start`
 - Environment variables:
   - `BOT_TOKEN` — @BotFather bergan bot tokeni
-  - `WEBAPP_URL` — Render'dagi xizmat manzili (masalan, https://your-service.onrender.com)
-  - `TMDB_API_KEY` — TMDB API kaliti
+  - `WEBAPP_URL` — Render'dagi xizmat manzili (masalan, https://itkoders-kino.onrender.com)
 
-`TMDB_API_KEY` bo‘lmasa, katalog ma’lumotlari chiqmaydi. Film posterlari va tavsiflari TMDB API orqali olinadi. Loyiha noqonuniy film nusxalarini tarqatmaydi; tomosha qilish uchun rasmiy manbalarni ulash mumkin.
+`TMDB_API_KEY` kerak emas. Loyiha filmni noqonuniy tarqatmaydi; katalog faqat ma’lumot ko‘rsatadi.
 
 ## Ishga tushirish
 
